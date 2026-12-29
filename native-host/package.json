@@ -1,0 +1,6 @@
+{
+  "name": "agy-chrome-bridge-native-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

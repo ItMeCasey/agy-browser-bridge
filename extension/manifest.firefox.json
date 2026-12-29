@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "AGY Browser Bridge",
+  "version": "0.2.0",
+  "description": "Connects your live browser profile to a local Antigravity MCP server over 127.0.0.1 — with tab grouping, input lock, and local file uploads.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "agy-browser-bridge@itmecasey.com",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "downloads",
+    "scripting",
+    "storage",
+    "alarms",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "service-worker.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AGY Browser Bridge",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  }
+}
