@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.js",
   "bin": {
-    "agy-browser-bridge-mcp": "./index.js"
+    "agy-browser-bridge-mcp": "index.js"
   },
   "files": [
     "index.js"
@@ -13,7 +13,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ItMeCasey/agy-browser-bridge.git",
+    "url": "git+https://github.com/ItMeCasey/agy-browser-bridge.git",
     "directory": "server"
   },
   "scripts": {
