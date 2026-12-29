@@ -5,7 +5,7 @@
 Connect your **live, signed-in Chrome or Firefox profile** directly to a local **Antigravity MCP server** over `ws://127.0.0.1:8829` — zero cloud relays, zero remote servers, and no workspace-root restriction on file uploads.
 
 - **Privacy Policy:** https://itmecasey.com/agy-browser-bridge/privacy/
-- **Releases / Store Zips:** `dist/agy-browser-bridge-chrome-v0.2.0.zip` and `dist/agy-browser-bridge-firefox-v0.2.0.zip`
+- **Releases / Store Zips:** `dist/agy-browser-bridge-chrome-v2026.12.28.zip` and `dist/agy-browser-bridge-firefox-v2026.12.28.zip`
 - **License:** MIT
 
 ## Quick Setup (Copy-Paste Prompt)
@@ -55,8 +55,8 @@ Add to `~/.gemini/config/mcp_config.json`:
 ```
 
 ### 2. Install the Browser Extension
-- **Chrome:** open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `extension/` (or install `dist/agy-browser-bridge-chrome-v0.2.0.zip`).
-- **Firefox:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `dist/agy-browser-bridge-firefox-v0.2.0.zip` (or `extension/manifest.firefox.json`).
+- **Chrome:** open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `extension/` (or install `dist/agy-browser-bridge-chrome-v2026.12.28.zip`).
+- **Firefox:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `dist/agy-browser-bridge-firefox-v2026.12.28.zip` (or `extension/manifest.firefox.json`).
 
 ### 3. Optional: Windows Native Messaging Host
 See `native-host/install.ps1` if you want Chrome to connect over native messaging instead of direct WebSocket.
@@ -94,7 +94,7 @@ See `native-host/install.ps1` if you want Chrome to connect over native messagin
 python scripts/build-stores.py
 ```
 
-Generates `dist/agy-browser-bridge-chrome-v0.2.0.zip` and `dist/agy-browser-bridge-firefox-v0.2.0.zip`.
+Generates `dist/agy-browser-bridge-chrome-v2026.12.28.zip` and `dist/agy-browser-bridge-firefox-v2026.12.28.zip`.
 
 ## Repository Layout
 

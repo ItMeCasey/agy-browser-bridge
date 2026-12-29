@@ -220,7 +220,7 @@ function asErrorText(err) {
 // --- MCP Server ---
 const server = new McpServer({
   name: 'agy-chrome-bridge',
-  version: '0.1.0',
+  version: '2026.12.28',
 });
 
 server.tool(

@@ -3,7 +3,7 @@
 ## Listing Copy
 
 - **Name:** `AGY Browser Bridge`
-- **Version:** `0.2.0`
+- **Version:** `2026.12.28`
 - **Category:** Developer Tools / Productivity
 - **Short description (≤132 chars):**
   `Connects your live browser profile to a local Antigravity MCP server over 127.0.0.1 with tab groups, input lock, and file uploads.`
@@ -51,8 +51,8 @@ Run `python scripts/build-stores.py` to regenerate everything after edits:
 - `store-assets/promo-440x280.png` (Chrome Web Store small promo tile)
 - `store-assets/marquee-1400x560.png` (Chrome Web Store marquee tile)
 - `store-assets/screenshot-1280x800.png` (Store screenshot #1)
-- `dist/agy-browser-bridge-chrome-v0.2.0.zip`
-- `dist/agy-browser-bridge-firefox-v0.2.0.zip`
+- `dist/agy-browser-bridge-chrome-v2026.12.28.zip`
+- `dist/agy-browser-bridge-firefox-v2026.12.28.zip`
 
 ---
 
@@ -64,7 +64,7 @@ Run `python scripts/build-stores.py` to regenerate everything after edits:
 
 ### B. Chrome Web Store
 1. Sign up / open the **Chrome Web Store Developer Dashboard**: https://chrome.google.com/webstore/devconsole *(one-time \$5 registration fee if you don’t already have an account).*
-2. Click **New Item** and upload `dist/agy-browser-bridge-chrome-v0.2.0.zip`.
+2. Click **New Item** and upload `dist/agy-browser-bridge-chrome-v2026.12.28.zip`.
 3. **Store listing tab:**
    - Paste the short & full descriptions above.
    - Upload `extension/icons/icon-128.png` (Store icon).
@@ -82,7 +82,7 @@ Run `python scripts/build-stores.py` to regenerate everything after edits:
 ### C. Firefox Add-ons (AMO — Free)
 1. Sign in to the **Firefox Add-on Developer Hub**: https://addons.mozilla.org/developers/
 2. Click **Submit a New Add-on** → choose **On this site** (listed) or **On your own** (self-distributed signed `.xpi`).
-3. Upload `dist/agy-browser-bridge-firefox-v0.2.0.zip`.
+3. Upload `dist/agy-browser-bridge-firefox-v2026.12.28.zip`.
    - When asked *“Does your add-on require source code submission?”* — select **No** (all JavaScript is unminified and human-readable).
 4. Fill in the listing name, summary, description, category (**Developer Tools**), privacy policy URL, and upload `store-assets/screenshot-1280x800.png` + `extension/icons/icon-128.png`.
 5. Submit for review (AMO usually approves clean unminified extensions within 1–3 days).
