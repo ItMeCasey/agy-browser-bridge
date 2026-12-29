@@ -1,9 +1,21 @@
 {
-  "name": "agy-chrome-bridge-server",
-  "version": "0.1.0",
-  "description": "Local MCP stdio + WebSocket bridge connecting Antigravity to the AGY Chrome Bridge MV3 extension.",
+  "name": "agy-browser-bridge-mcp",
+  "version": "0.2.0",
+  "description": "Local-only MCP stdio + WebSocket bridge connecting Antigravity to the AGY Browser Bridge Chrome/Firefox MV3 extension.",
   "type": "module",
   "main": "index.js",
+  "bin": {
+    "agy-browser-bridge-mcp": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ItMeCasey/agy-browser-bridge.git",
+    "directory": "server"
+  },
   "scripts": {
     "start": "node index.js",
     "check": "node --check index.js"

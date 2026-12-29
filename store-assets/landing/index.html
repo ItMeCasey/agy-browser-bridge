@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGY Browser Bridge — ItMeCasey Studios</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #0b1020;
+        color: #e2e8f0;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 820px;
+        margin: 48px auto;
+        padding: 40px;
+        background: #11182c;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 16px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(147, 51, 234, 0.22);
+        border: 1px solid rgba(168, 85, 247, 0.55);
+        color: #e9d5ff;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 2.2rem;
+        color: #f8fafc;
+      }
+      p.lead {
+        color: #cbd5e1;
+        font-size: 1.08rem;
+        margin-bottom: 24px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 24px 0 32px;
+      }
+      a.btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: #1e293b;
+        color: #f8fafc;
+      }
+      a.btn.primary {
+        background: #9333ea;
+        border-color: #a855f7;
+      }
+      a.btn:hover {
+        filter: brightness(1.1);
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 1.15rem;
+        color: #38bdf8;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin: 7px 0;
+      }
+      footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 0.9rem;
+        color: #94a3b8;
+      }
+      footer a {
+        color: #38bdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Local-Only • Chrome &amp; Firefox • MIT</span>
+      <h1>AGY Browser Bridge</h1>
+      <p class="lead">
+        Connect your live, signed-in Chrome or Firefox profile directly to a local Antigravity MCP
+        server over <code>127.0.0.1:8829</code> — zero cloud relays, zero remote servers, and no
+        workspace-root restrictions on file uploads.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/ItMeCasey/agy-browser-bridge">GitHub Repo &amp; Setup</a>
+        <a class="btn" href="https://github.com/ItMeCasey/agy-browser-bridge/releases/tag/v0.2.0">Download v0.2.0 (.zip)</a>
+        <a class="btn" href="https://itmecasey.com/agy-browser-bridge/privacy/">Privacy Policy</a>
+      </div>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Local-only WebSocket bridge:</strong> binds strictly to <code>127.0.0.1</code> with optional shared-token auth.</li>
+        <li><strong>Unrestricted local file uploads:</strong> uploads via <code>DataTransfer</code> (plus optional <code>chrome.debugger</code> fallback on Chrome).</li>
+        <li><strong>Stays in the background:</strong> new tabs and screenshots never steal your active tab.</li>
+        <li><strong>Native Tab Groups (Chrome):</strong> colored per-session groups for clean multi-agent workflows.</li>
+        <li><strong>Accidental Input Lock:</strong> blocks real user clicks/typing inside controlled tabs while letting agent actions pass through.</li>
+        <li><strong>22 MCP Tools:</strong> tabs, snapshots, click/hover/fill/press_key/select_option, wait_for, uploads, screenshots, console logs, network errors, and downloads.</li>
+      </ul>
+
+      <footer>
+        &copy; 2026 <a href="https://itmecasey.com/">ItMeCasey Studios</a> &nbsp;&bull;&nbsp;
+        <a href="https://github.com/ItMeCasey/agy-browser-bridge/issues">Issues</a> &nbsp;&bull;&nbsp;
+        <a href="https://itmecasey.com/agy-browser-bridge/privacy/">Privacy Policy</a>
+      </footer>
+    </main>
+  </body>
+</html>
