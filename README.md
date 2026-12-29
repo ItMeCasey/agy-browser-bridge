@@ -13,13 +13,13 @@ Connect your **live, signed-in Chrome or Firefox profile** directly to a local *
 Paste this prompt into Antigravity (or any coding agent with shell access):
 
 ```text
-Set up AGY Browser Bridge for me from https://github.com/ItMeCasey/agy-browser-bridge:
-1. Clone the repo into a permanent folder (e.g. ~/agy-browser-bridge or a folder in my workspace).
-2. Run `npm install --no-audit --no-fund` inside `server/`.
-3. Add an `agy-chrome` entry to my Antigravity MCP config (`~/.gemini/config/mcp_config.json`) pointing `node` to `<repo>/server/index.js` (do not overwrite existing servers).
-4. Copy `<repo>/rules/agy_browser_bridge.md` into `~/.gemini/config/rules/` so future sessions prefer it.
-5. Refresh the `agy-chrome` MCP server if supported, then tell me the exact `extension/` folder path to load unpacked in Chrome (`chrome://extensions` → Developer mode → Load unpacked) or Firefox (`about:debugging` → This Firefox → Load Temporary Add-on → select `manifest.firefox.json`).
-6. Once I confirm it's loaded, verify connectivity with `chrome_status`.
+Set up AGY Browser Bridge for me:
+1. Add an `agy-chrome` entry to my Antigravity MCP config (`~/.gemini/config/mcp_config.json`) without overwriting existing servers:
+   "agy-chrome": { "command": "npx", "args": ["-y", "agy-browser-bridge-mcp"] }
+2. Optionally create `~/.gemini/config/rules/agy_browser_bridge.md` from https://raw.githubusercontent.com/ItMeCasey/agy-browser-bridge/main/rules/agy_browser_bridge.md so future sessions prefer it.
+3. Refresh the `agy-chrome` MCP server if supported.
+4. Guide me to install the browser extension from Chrome Web Store / Firefox Add-ons (or from the latest zip at https://github.com/ItMeCasey/agy-browser-bridge/releases/tag/v2026.12.28).
+5. Once I confirm it's loaded, verify connectivity with `chrome_status`.
 ```
 
 ## Highlights
@@ -35,23 +35,24 @@ Set up AGY Browser Bridge for me from https://github.com/ItMeCasey/agy-browser-b
 
 ## Manual Setup
 
-### 1. Install the MCP server
-```bash
-git clone https://github.com/ItMeCasey/agy-browser-bridge.git
-cd agy-browser-bridge/server
-npm install
-```
-
+### 1. Add the MCP server (`npx`)
 Add to `~/.gemini/config/mcp_config.json`:
 ```json
 {
   "mcpServers": {
     "agy-chrome": {
-      "command": "node",
-      "args": ["/absolute/path/to/agy-browser-bridge/server/index.js"]
+      "command": "npx",
+      "args": ["-y", "agy-browser-bridge-mcp"]
     }
   }
 }
+```
+
+Or run locally from source:
+```bash
+git clone https://github.com/ItMeCasey/agy-browser-bridge.git
+cd agy-browser-bridge/server
+npm install
 ```
 
 ### 2. Install the Browser Extension
