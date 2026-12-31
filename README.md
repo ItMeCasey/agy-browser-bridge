@@ -32,6 +32,7 @@ Set up AGY Browser Bridge for me:
 - **Accidental Input Lock:** blocks real user mouse/keyboard events (`event.isTrusted === true`) inside controlled tabs while letting agent synthetic events pass through, with a one-click **Unlock** pill.
 - **CSP-safe telemetry:** main-world console log and failed `fetch`/`XHR` capture via `chrome.scripting.executeScript`.
 - **Auto-retry on port collision:** if `127.0.0.1:8829` is briefly busy during a restart (`EADDRINUSE`), the server retries every second automatically.
+- **Multi-client sharing (Primary / Peer broker):** run Antigravity, Claude Code, and multiple parallel sessions against the same live Chrome/Firefox extension simultaneously — the first process binds `127.0.0.1:8829` as `primary`, and extra instances automatically attach as `peer` clients (`?role=client`) and auto-promote if the primary exits.
 
 ## Manual Setup
 
