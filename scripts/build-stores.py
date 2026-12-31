@@ -10,7 +10,7 @@ EXT = ROOT / "extension"
 ICONS = EXT / "icons"
 STORE = ROOT / "store-assets"
 DIST = ROOT / "dist"
-VERSION = "2026.12.28"
+VERSION = "2026.12.31"
 
 
 def load_font(size: int, bold: bool = False):
@@ -153,7 +153,7 @@ def build_promos(src_banner_path: Path):
         shot,
         "AGY Browser Bridge",
         ["Tab Groups  •  Accidental Input Lock", "Unrestricted Uploads  •  Console & Network"],
-        "CHROME & FIREFOX  •  v2026.12.28",
+        "CHROME & FIREFOX  •  v2026.12.31",
     )
     shot.save(STORE / "screenshot-1280x800.png", "PNG")
     print(f"Store promo assets written to {STORE}")

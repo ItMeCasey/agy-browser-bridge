@@ -339,7 +339,7 @@ function asErrorText(err) {
 // --- MCP Server ---
 const server = new McpServer({
   name: 'agy-chrome-bridge',
-  version: '2026.12.28',
+  version: '2026.12.31',
 });
 
 server.tool(
@@ -809,23 +809,6 @@ server.tool(
           },
         ],
       };
-    } catch (err) {
-      return asErrorText(err);
-    }
-  }
-);
-
-server.tool(
-  'eval_js',
-  'Evaluate JavaScript in a Chrome tab (MAIN or ISOLATED world).',
-  {
-    code: z.string().describe('JavaScript expression or statements to evaluate'),
-    world: z.enum(['MAIN', 'ISOLATED']).optional().default('MAIN'),
-    tabId: z.number().optional().describe('Tab ID from list_tabs'),
-  },
-  async ({ code, world, tabId }) => {
-    try {
-      return asJsonText(await sendCommand('eval_js', { code, world, tabId }));
     } catch (err) {
       return asErrorText(err);
     }

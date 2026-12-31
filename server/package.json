@@ -1,6 +1,6 @@
 {
   "name": "agy-browser-bridge-mcp",
-  "version": "2026.12.28",
+  "version": "2026.12.31",
   "description": "Local-only MCP stdio + WebSocket bridge connecting Antigravity to the AGY Browser Bridge Chrome/Firefox MV3 extension.",
   "type": "module",
   "main": "index.js",

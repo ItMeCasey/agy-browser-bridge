@@ -726,32 +726,6 @@ async function dispatchAction(action, params = {}) {
       };
     }
 
-    case 'eval_js': {
-      const tab = await resolveTab(params.tabId);
-      const world = params.world === 'ISOLATED' ? 'ISOLATED' : 'MAIN';
-      const [result] = await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        world,
-        func: (code) => {
-          try {
-            // eslint-disable-next-line no-new-func
-            const fn = new Function(`return (${code});`);
-            return { ok: true, value: fn() };
-          } catch {
-            try {
-              // eslint-disable-next-line no-new-func
-              const fn = new Function(code);
-              return { ok: true, value: fn() };
-            } catch (err) {
-              return { ok: false, error: String(err?.message || err) };
-            }
-          }
-        },
-        args: [params.code],
-      });
-      return result?.result ?? { ok: false, error: 'No result returned' };
-    }
-
     default:
       throw new Error(`Unknown action: ${action}`);
   }
