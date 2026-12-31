@@ -41,14 +41,17 @@ function guessMimeType(filePath) {
   return MIME_MAP[ext] || 'application/octet-stream';
 }
 
-// --- WebSocket Bridge State ---
+// --- WebSocket Bridge State (Primary / Peer multi-client broker) ---
 let wss = null;
+let role = 'starting'; // 'starting' | 'primary' | 'peer'
 let bridgeListening = false;
 let bridgeError = null;
 let bridgeRetryTimer = null;
 let extensionSocket = null;
 let extensionInfo = null;
 let lastSeenAt = 0;
+let peerSocket = null;
+const peerSockets = new Set();
 let nextReqId = 1;
 const pending = new Map();
 
@@ -66,6 +69,69 @@ function scheduleBridgeRetry(delayMs = 1000) {
     bridgeRetryTimer = null;
     startWebSocketServer();
   }, delayMs);
+}
+
+function getLocalStatus() {
+  return {
+    connected: Boolean(extensionSocket && extensionSocket.readyState === WebSocket.OPEN),
+    mode: role,
+    bridgeListening,
+    bridgeError,
+    peerCount: peerSockets.size,
+    endpoint: `ws://${HOST}:${PORT}`,
+    tokenRequired: Boolean(TOKEN),
+    lastSeenAt: lastSeenAt ? new Date(lastSeenAt).toISOString() : null,
+    extensionInfo,
+  };
+}
+
+function connectAsPeer() {
+  if (peerSocket && (peerSocket.readyState === WebSocket.OPEN || peerSocket.readyState === WebSocket.CONNECTING)) {
+    return;
+  }
+  const peerUrl = new URL(`ws://${HOST}:${PORT}/`);
+  peerUrl.searchParams.set('role', 'client');
+  if (TOKEN) peerUrl.searchParams.set('token', TOKEN);
+
+  role = 'peer';
+  const sock = new WebSocket(peerUrl.toString());
+  peerSocket = sock;
+
+  sock.on('open', () => {
+    bridgeError = null;
+    process.stderr.write(`[agy-chrome-bridge] Connected as peer client to ws://${HOST}:${PORT}\n`);
+  });
+
+  sock.on('message', (data) => {
+    let msg;
+    try {
+      msg = JSON.parse(data.toString('utf8'));
+    } catch {
+      return;
+    }
+    if (typeof msg?.id === 'number' && pending.has(msg.id)) {
+      const entry = pending.get(msg.id);
+      pending.delete(msg.id);
+      clearTimeout(entry.timer);
+      if (msg.ok) {
+        entry.resolve(msg.result);
+      } else {
+        entry.reject(new Error(msg.error || 'Bridge action failed'));
+      }
+    }
+  });
+
+  sock.on('close', () => {
+    if (peerSocket === sock) {
+      peerSocket = null;
+      rejectAllPending('Primary bridge disconnected');
+      scheduleBridgeRetry(500);
+    }
+  });
+
+  sock.on('error', (err) => {
+    bridgeError = err.code ? `${err.code}: ${err.message}` : err.message;
+  });
 }
 
 function startWebSocketServer() {
@@ -99,12 +165,53 @@ function startWebSocketServer() {
   wss = serverWs;
 
   serverWs.on('listening', () => {
+    role = 'primary';
     bridgeListening = true;
     bridgeError = null;
-    process.stderr.write(`[agy-chrome-bridge] WebSocket listening on ws://${HOST}:${PORT}\n`);
+    process.stderr.write(`[agy-chrome-bridge] Primary bridge listening on ws://${HOST}:${PORT}\n`);
   });
 
-  serverWs.on('connection', (socket) => {
+  serverWs.on('connection', (socket, req) => {
+    const reqUrl = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+    if (reqUrl.searchParams.get('role') === 'client') {
+      peerSockets.add(socket);
+      process.stderr.write(`[agy-chrome-bridge] Peer MCP client connected (${peerSockets.size} total)\n`);
+
+      socket.on('message', async (data) => {
+        let msg;
+        try {
+          msg = JSON.parse(data.toString('utf8'));
+        } catch {
+          return;
+        }
+        if (typeof msg?.id !== 'number' || !msg?.action) return;
+        try {
+          const result =
+            msg.action === 'chrome_status'
+              ? getLocalStatus()
+              : await sendCommand(msg.action, msg.params || {}, msg.timeoutMs || REQUEST_TIMEOUT_MS);
+          if (socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ id: msg.id, ok: true, result }));
+          }
+        } catch (err) {
+          if (socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ id: msg.id, ok: false, error: String(err?.message || err) }));
+          }
+        }
+      });
+
+      socket.on('close', () => {
+        peerSockets.delete(socket);
+        process.stderr.write(`[agy-chrome-bridge] Peer MCP client disconnected (${peerSockets.size} total)\n`);
+      });
+
+      socket.on('error', () => {
+        peerSockets.delete(socket);
+      });
+      return;
+    }
+
+    // Chrome extension connection
     if (extensionSocket && extensionSocket !== socket) {
       try {
         extensionSocket.close(1000, 'Replaced by newer extension connection');
@@ -163,18 +270,28 @@ function startWebSocketServer() {
 
   serverWs.on('error', (err) => {
     bridgeListening = false;
+    if (err.code === 'EADDRINUSE') {
+      // Another MCP instance (e.g. Antigravity or Claude Code) already owns 8829:
+      // attach to it as a peer client so both share the live Chrome connection!
+      bridgeError = null;
+      connectAsPeer();
+      return;
+    }
     bridgeError = err.code ? `${err.code}: ${err.message}` : err.message;
     process.stderr.write(`[agy-chrome-bridge] Bridge server error on ${HOST}:${PORT}: ${bridgeError}\n`);
-    if (err.code === 'EADDRINUSE') {
-      scheduleBridgeRetry(1000);
-    }
   });
 }
 
 startWebSocketServer();
 
 async function sendCommand(action, params = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
-  if (!extensionSocket || extensionSocket.readyState !== WebSocket.OPEN) {
+  const target = role === 'peer' ? peerSocket : extensionSocket;
+  if (!target || target.readyState !== WebSocket.OPEN) {
+    if (role === 'peer') {
+      throw new Error(
+        `Peer bridge is not connected to primary on ws://${HOST}:${PORT}. Retrying automatically.`
+      );
+    }
     throw new Error(
       `AGY Chrome Bridge extension is not connected to ws://${HOST}:${PORT}. ` +
         `Load the unpacked extension from H:\\Minecraft Projects\\agy-chrome-bridge\\extension in Chrome.`
@@ -182,6 +299,8 @@ async function sendCommand(action, params = {}, timeoutMs = REQUEST_TIMEOUT_MS) 
   }
 
   const id = nextReqId++;
+  const payload =
+    role === 'peer' ? { id, action, params, timeoutMs } : { id, action, params };
   const result = await new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       pending.delete(id);
@@ -189,7 +308,7 @@ async function sendCommand(action, params = {}, timeoutMs = REQUEST_TIMEOUT_MS) 
     }, timeoutMs);
 
     pending.set(id, { resolve, reject, timer });
-    extensionSocket.send(JSON.stringify({ id, action, params }), (err) => {
+    target.send(JSON.stringify(payload), (err) => {
       if (err) {
         clearTimeout(timer);
         pending.delete(id);
@@ -228,18 +347,24 @@ server.tool(
   'Check whether the AGY Chrome Bridge extension is connected to this MCP server.',
   {},
   async () => {
-    const connected = Boolean(
-      extensionSocket && extensionSocket.readyState === WebSocket.OPEN
-    );
-    return asJsonText({
-      connected,
-      bridgeListening,
-      bridgeError,
-      endpoint: `ws://${HOST}:${PORT}`,
-      tokenRequired: Boolean(TOKEN),
-      lastSeenAt: lastSeenAt ? new Date(lastSeenAt).toISOString() : null,
-      extensionInfo,
-    });
+    if (role === 'peer') {
+      try {
+        const primaryStatus = await sendCommand('chrome_status', {}, 5000);
+        return asJsonText({ ...primaryStatus, mode: 'peer', bridgeListening: false });
+      } catch (err) {
+        return asJsonText({
+          connected: false,
+          mode: 'peer',
+          bridgeListening: false,
+          bridgeError: String(err?.message || err),
+          endpoint: `ws://${HOST}:${PORT}`,
+          tokenRequired: Boolean(TOKEN),
+          lastSeenAt: null,
+          extensionInfo: null,
+        });
+      }
+    }
+    return asJsonText(getLocalStatus());
   }
 );
 
