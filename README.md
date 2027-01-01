@@ -4,6 +4,7 @@
 
 Connect your **live, signed-in Chrome or Firefox profile** directly to a local **Antigravity MCP server** over `ws://127.0.0.1:8829` — zero cloud relays, zero remote servers, and no workspace-root restriction on file uploads.
 
+- **Firefox Add-ons:** https://addons.mozilla.org/en-US/firefox/addon/agy-browser-bridge/
 - **Privacy Policy:** https://itmecasey.com/agy-browser-bridge/privacy/
 - **Releases / Store Zips:** `dist/agy-browser-bridge-chrome-v2026.12.31.zip` and `dist/agy-browser-bridge-firefox-v2026.12.31.zip`
 - **License:** MIT
@@ -18,7 +19,7 @@ Set up AGY Browser Bridge for me:
    "agy-chrome": { "command": "npx", "args": ["-y", "agy-browser-bridge-mcp"] }
 2. Optionally create `~/.gemini/config/rules/agy_browser_bridge.md` from https://raw.githubusercontent.com/ItMeCasey/agy-browser-bridge/main/rules/agy_browser_bridge.md so future sessions prefer it.
 3. Refresh the `agy-chrome` MCP server if supported.
-4. Guide me to install the browser extension from Chrome Web Store / Firefox Add-ons (or from the latest zip at https://github.com/ItMeCasey/agy-browser-bridge/releases/tag/v2026.12.31).
+4. Guide me to install the browser extension from Firefox Add-ons (https://addons.mozilla.org/en-US/firefox/addon/agy-browser-bridge/), Chrome Web Store (pending review), or from the latest zip at https://github.com/ItMeCasey/agy-browser-bridge/releases/tag/v2026.12.31.
 5. Once I confirm it's loaded, verify connectivity with `chrome_status`.
 ```
 
@@ -58,7 +59,7 @@ npm install
 
 ### 2. Install the Browser Extension
 - **Chrome:** open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `extension/` (or install `dist/agy-browser-bridge-chrome-v2026.12.31.zip`).
-- **Firefox:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `dist/agy-browser-bridge-firefox-v2026.12.31.zip` (or `extension/manifest.firefox.json`).
+- **Firefox:** install directly from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/agy-browser-bridge/) (or load `dist/agy-browser-bridge-firefox-v2026.12.31.zip` / `extension/manifest.firefox.json` via `about:debugging#/runtime/this-firefox`).
 
 ### 3. Optional: Windows Native Messaging Host
 See `native-host/install.ps1` if you want Chrome to connect over native messaging instead of direct WebSocket.
