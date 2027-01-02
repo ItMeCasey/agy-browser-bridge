@@ -663,6 +663,17 @@ async function dispatchAction(action, params = {}) {
       });
     }
 
+    case 'paste': {
+      const tab = await resolveTab(params.tabId);
+      return await sendToContent(tab.id, {
+        type: 'paste',
+        ref: params.ref,
+        selector: params.selector,
+        value: params.value,
+        replace: params.replace,
+      });
+    }
+
     case 'scroll': {
       const tab = await resolveTab(params.tabId);
       return await sendToContent(tab.id, {

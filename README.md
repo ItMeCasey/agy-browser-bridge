@@ -80,6 +80,7 @@ See `native-host/install.ps1` if you want Chrome to connect over native messagin
 | `press_key` | Dispatch keyboard events (`Enter`, `Escape`, `Tab`, etc.) |
 | `select_option` | Select an option in a native `<select>` by value, label, or index |
 | `fill` | Fill input/textarea/select/contenteditable (React-compatible) |
+| `paste` | Paste multi-line plain text into textareas and rich editors |
 | `scroll` | Scroll window or element |
 | `wait_for` | Wait for a CSS selector, text substring, or URL substring |
 | `set_tab_lock` | Lock or unlock a tab against accidental manual mouse/keyboard input |

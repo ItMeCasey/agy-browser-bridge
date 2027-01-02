@@ -386,6 +386,33 @@
             break;
           }
 
+          case 'paste': {
+            const el = resolveElement(message);
+            el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+            el.focus?.();
+            const text = message.value ?? '';
+            const replace = message.replace !== false;
+            if (!el.isContentEditable) {
+              setNativeValue(el, replace ? text : (el.value ?? '') + text);
+              sendResponse({ ok: true, value: el.value });
+              break;
+            }
+            if (replace) {
+              document.execCommand('selectAll');
+              // Rich editors read the DOM selection on selectionchange, which fires a tick later.
+              await new Promise((r) => setTimeout(r, 100));
+            }
+            const data = new DataTransfer();
+            data.setData('text/plain', text);
+            const event = new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true });
+            el.dispatchEvent(event);
+            // A page that handles paste itself cancels the event; a plain contenteditable does not.
+            if (!event.defaultPrevented) document.execCommand('insertText', false, text);
+            await new Promise((r) => setTimeout(r, 100));
+            sendResponse({ ok: true, handledByPage: event.defaultPrevented, value: el.innerText });
+            break;
+          }
+
           case 'fill': {
             const el = resolveElement(message);
             el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });

@@ -691,6 +691,25 @@ server.tool(
 );
 
 server.tool(
+  'paste',
+  'Paste plain text into a textarea or rich editor (contenteditable), keeping line breaks. Use this instead of fill for multi-line text in ProseMirror/Tiptap editors.',
+  {
+    value: z.string().describe('Plain text to paste'),
+    ref: z.string().optional().describe('Element ref from snapshot'),
+    selector: z.string().optional().describe('CSS selector fallback'),
+    replace: z.boolean().optional().default(true).describe('Replace the current content (default) instead of pasting at the cursor'),
+    tabId: z.number().optional().describe('Tab ID from list_tabs'),
+  },
+  async ({ value, ref, selector, replace, tabId }) => {
+    try {
+      return asJsonText(await sendCommand('paste', { value, ref, selector, replace, tabId }));
+    } catch (err) {
+      return asErrorText(err);
+    }
+  }
+);
+
+server.tool(
   'scroll',
   'Scroll the page or a specific element.',
   {
